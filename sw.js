@@ -1,5 +1,5 @@
 // Vigoris – guarda só a "casca" do app (ícone e tela de entrada). Os treinos vêm sempre da internet.
-const CACHE = 'vigoris-casca-1';
+const CACHE = 'vigoris-casca-2';
 const ARQUIVOS = ['./', './index.html', './manifest.webmanifest', './apple-touch-icon.png', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARQUIVOS))); self.skipWaiting(); });
 self.addEventListener('activate', e => {
