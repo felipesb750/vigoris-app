@@ -8,10 +8,17 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Vigoris">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" href="icon-192.png">
-<link rel="manifest" href="manifest.webmanifest">
+<script>
+  // App do aluno e app do professor são apps separados (id, nome e ícone próprios).
+  (function () {
+    var prof = /[?&]prof=/.test(location.search);
+    var pre = prof ? 'prof-' : '';
+    document.write('<link rel="apple-touch-icon" href="' + pre + 'apple-touch-icon.png">' +
+      '<link rel="icon" href="' + pre + 'icon-192.png">' +
+      '<link rel="manifest" href="' + (prof ? 'manifest-prof.webmanifest' : 'manifest.webmanifest') + '">' +
+      '<meta name="apple-mobile-web-app-title" content="' + (prof ? 'Vigoris Prof' : 'Vigoris') + '">');
+  })();
+</script>
 <style>
   :root { --verde: #0F4C45; --claro: #34D399; --fundo: #F3F5F4; --texto: #16302A; }
   html, body { margin: 0; height: 100%; background: var(--verde); font-family: -apple-system, system-ui, sans-serif; }
