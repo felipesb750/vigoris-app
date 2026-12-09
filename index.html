@@ -2,145 +2,15 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vigoris</title>
 <meta name="theme-color" content="#0F4C45">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>
-  // App do aluno e app do professor são apps separados (id, nome e ícone próprios).
-  (function () {
-    var prof = /[?&]prof=/.test(location.search);
-    var pre = prof ? 'prof-' : '';
-    document.write('<link rel="apple-touch-icon" href="' + pre + 'apple-touch-icon.png">' +
-      '<link rel="icon" href="' + pre + 'icon-192.png">' +
-      '<link rel="manifest" href="' + (prof ? 'manifest-prof.webmanifest' : 'manifest.webmanifest') + '">' +
-      '<meta name="apple-mobile-web-app-title" content="' + (prof ? 'Vigoris Prof' : 'Vigoris') + '">');
-  })();
+  // Links antigos (?p=...) continuam valendo: o aluno vai para aluno/ e o professor (?prof=...) para prof/.
+  // Cada app fica na sua pasta para o Chrome não confundir um com o outro.
+  location.replace((/[?&]prof=/.test(location.search) ? 'prof/' : 'aluno/') + location.search + location.hash);
 </script>
-<style>
-  :root { --verde: #0F4C45; --claro: #34D399; --fundo: #F3F5F4; --texto: #16302A; }
-  html, body { margin: 0; height: 100%; background: var(--verde); font-family: -apple-system, system-ui, sans-serif; }
-  #app { position: fixed; inset: 0; padding-top: env(safe-area-inset-top); background: var(--verde); }
-  iframe { border: 0; width: 100%; height: 100%; display: block; background: var(--fundo); }
-  .tela { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
-          gap: 16px; padding: 24px; padding-top: calc(24px + env(safe-area-inset-top)); box-sizing: border-box;
-          background: var(--verde); color: #fff; text-align: center; }
-  .tela img { width: 88px; height: 88px; border-radius: 20px; }
-  .tela h1 { margin: 0; font-size: 26px; }
-  .tela p { margin: 0; max-width: 340px; line-height: 1.45; color: #D7EDE8; }
-  .passos { background: #fff; color: var(--texto); border-radius: 16px; padding: 16px 18px; max-width: 340px; text-align: left; }
-  .passos ol { margin: 0; padding-left: 20px; line-height: 1.7; }
-  .passos b { color: var(--verde); }
-  .ico { display: inline-block; width: 18px; height: 18px; vertical-align: -3px; }
-  button { background: var(--claro); color: #06261F; border: 0; border-radius: 12px; padding: 14px 20px; font-size: 16px; font-weight: 700; }
-  button.link { background: transparent; color: #D7EDE8; font-weight: 400; text-decoration: underline; padding: 8px; }
-  .seta { position: fixed; bottom: calc(10px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%);
-          font-size: 34px; color: var(--claro); animation: pula 1.2s infinite; }
-  @keyframes pula { 50% { transform: translate(-50%, 8px); } }
-  [hidden] { display: none !important; }
-</style>
+<style>html,body{margin:0;height:100%;background:#0F4C45}</style>
 </head>
-<body>
-<div id="app" hidden><iframe id="quadro" title="Vigoris" allow="clipboard-write"></iframe></div>
-
-<div id="instalar" class="tela" hidden>
-  <img src="apple-touch-icon.png" alt="">
-  <h1>Instale o Vigoris</h1>
-  <p>Com o app na tela inicial, você abre o seu treino com um toque, em tela cheia.</p>
-  <div class="passos">
-    <ol>
-      <li>Toque em <b>Compartilhar</b>
-        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#0F4C45" stroke-width="2"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v8h14v-8"/></svg>
-        na barra do Safari.</li>
-      <li>Role e toque em <b>Adicionar à Tela de Início</b>.</li>
-      <li>Toque em <b>Adicionar</b>. Depois abra o Vigoris pelo ícone.</li>
-    </ol>
-  </div>
-  <button class="link" id="continuar">Agora não, abrir no navegador</button>
-  <div class="seta" aria-hidden="true">↓</div>
-</div>
-
-<div id="semLink" class="tela" hidden>
-  <img src="apple-touch-icon.png" alt="">
-  <h1>Vigoris</h1>
-  <p>Abra o link que o seu personal mandou para entrar no seu treino.</p>
-</div>
-
-<script>
-(function () {
-  var CHAVE = 'vigoris:pagina';
-  var SERVIDOR = 'https://script.google.com/macros/s/AKfycbxByTkqx601B43HAfJHOFZPCANrfEByc0BzMCRu7O0UN4W9nyh1sOvKe5deCGOyAVDdIQ/exec';
-  var q = new URLSearchParams(location.search);
-  var codigo = (q.get('p') || '').toLowerCase();
-  if (!/^[a-z0-9-]{3,30}$/.test(codigo)) codigo = '';
-
-  // Endereço da página do personal: ?d=<código da implantação> ou ?u=<URL /exec completa>.
-  function paginaDoLink() {
-    var d = q.get('d'), u = q.get('u');
-    if (u && /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u)) return u;
-    if (d && /^[\w-]{20,}$/.test(d)) return 'https://script.google.com/macros/s/' + d + '/exec';
-    return null;
-  }
-  function ler() { try { return localStorage.getItem(CHAVE); } catch (e) { return null; } }
-  function gravar(v) { try { localStorage.setItem(CHAVE, v); } catch (e) { /* sem armazenamento */ } }
-
-  function lerChave(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function gravarChave(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* sem armazenamento */ } }
-  var chaveCodigo = codigo ? 'vigoris:p:' + codigo : '';
-
-  // Link curto (?p=codigo): usa o endereço guardado e confere no servidor em segundo plano.
-  var pagina = paginaDoLink() || (codigo ? lerChave(chaveCodigo) : ler());
-  if (pagina && !codigo) gravar(pagina);
-
-  function resolver(depois) {
-    fetch(SERVIDOR + '?acao=resolver&codigo=' + encodeURIComponent(codigo))
-      .then(function (r) { return r.json(); })
-      .then(function (j) {
-        if (!j || !j.url) { if (depois) depois(null); return; }
-        var mudou = j.url !== pagina;
-        gravarChave(chaveCodigo, j.url);
-        if (depois) depois(j.url);
-        else if (mudou && document.getElementById('quadro').src) { pagina = j.url; abrir(); }
-      })
-      .catch(function () { if (depois) depois(null); });
-  }
-
-  var instalado = window.navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
-  var iPhone = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-
-  function abrir() {
-    document.getElementById('instalar').hidden = true;
-    if (!pagina) { document.getElementById('semLink').hidden = false; return; }
-    // repassa os parâmetros do aluno (a, prof, ficha) para a página do Vigoris
-    var extra = new URLSearchParams();
-    q.forEach(function (v, k) { if (k !== 'd' && k !== 'u' && k !== 'p') extra.set(k, v); });
-    var s = extra.toString();
-    document.getElementById('quadro').src = pagina + (s ? '?' + s : '');
-    document.getElementById('app').hidden = false;
-  }
-
-  function iniciar() {
-    if (iPhone && !instalado && pagina) {
-      document.getElementById('instalar').hidden = false;
-      document.getElementById('continuar').onclick = abrir;
-    } else {
-      abrir();
-    }
-  }
-
-  if (codigo && !paginaDoLink()) {
-    if (pagina) { iniciar(); resolver(null); }
-    else resolver(function (u) { pagina = u; iniciar(); });
-  } else {
-    iniciar();
-  }
-
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('sw.js').catch(function () { /* segue sem */ });
-  }
-})();
-</script>
-</body>
+<body></body>
 </html>

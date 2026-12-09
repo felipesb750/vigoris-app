@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vigoris</title>
+<meta name="theme-color" content="#0F4C45">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Vigoris">
+<!-- Cada app mora na sua pasta: no Android o Chrome separa os apps instalados pela pasta (escopo). -->
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="icon" href="../icon-192.png">
+<link rel="stylesheet" href="../shell.css">
+</head>
+<body>
+<div id="app" hidden><iframe id="quadro" title="Vigoris" allow="clipboard-write"></iframe></div>
+
+<div id="instalar" class="tela" hidden>
+  <img src="../apple-touch-icon.png" alt="">
+  <h1>Instale o Vigoris</h1>
+  <p>Com o app na tela inicial, você abre o seu treino com um toque, em tela cheia.</p>
+  <div class="passos">
+    <ol>
+      <li>Toque em <b>Compartilhar</b>
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#0F4C45" stroke-width="2"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v8h14v-8"/></svg>
+        na barra do Safari.</li>
+      <li>Role e toque em <b>Adicionar à Tela de Início</b>.</li>
+      <li>Toque em <b>Adicionar</b>. Depois abra o Vigoris pelo ícone.</li>
+    </ol>
+  </div>
+  <button class="link" id="continuar">Agora não, abrir no navegador</button>
+  <div class="seta" aria-hidden="true">↓</div>
+</div>
+
+<div id="semLink" class="tela" hidden>
+  <img src="../apple-touch-icon.png" alt="">
+  <h1>Vigoris</h1>
+  <p>Abra o link que o seu personal mandou para entrar no seu treino.</p>
+</div>
+
+<script src="../shell.js"></script>
+</body>
+</html>

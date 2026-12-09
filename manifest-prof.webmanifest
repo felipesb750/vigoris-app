@@ -24,5 +24,6 @@
       "purpose": "maskable"
     }
   ],
-  "id": "./?app=professor"
+  "id": "./?app=professor",
+  "scope": "./prof/"
 }
